@@ -1,5 +1,5 @@
 baseURL = "https://likipiki.ru/"
-title = "Likipiki"
+title = "Likipiki — клавиатуры, читалки и DIY"
 
 # for smart copyright line, leave this blank and check [params.copyright]
 copyright = "© 2021 Формошлеп Арт Студия"
@@ -17,7 +17,7 @@ buildExpired = false
 [params]
     mainSections = ["posts"]
     env = "production"
-    description = "Личный блог о том о сём"
+    description = "Личный блог Likipiki: собираю механические клавиатуры, прошиваю электронные читалки и разбираюсь с электроникой. Инструкции, доработки и личный опыт."
     keywords = [
         "Blog",
         "Likipiki",
@@ -35,6 +35,9 @@ buildExpired = false
     hidemeta = false
     showtoc = false
     tocopen = true
+
+[params.label]
+    text = "Likipiki"
 
 [params.fuseOpts]
 	isCaseSensitive = false

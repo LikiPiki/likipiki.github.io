@@ -1,6 +1,8 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Likipiki — клавиатуры, читалки и DIY",
+    "short_name": "Likipiki",
+    "lang": "ru",
+    "start_url": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
