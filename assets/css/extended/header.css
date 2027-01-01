@@ -1,0 +1,24 @@
+.logo a img {
+    aspect-ratio: 1;
+    border-radius: 0;
+}
+
+@media (max-width: 369px) {
+    .header-nav,
+    .menu {
+        column-gap: 8px;
+    }
+
+    .logo,
+    .logo a {
+        column-gap: 5px;
+    }
+
+    .logo a {
+        font-size: 20px;
+    }
+
+    .logo a img {
+        height: 24px;
+    }
+}
