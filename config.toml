@@ -79,10 +79,9 @@ buildExpired = false
         weight = -30
         identifier = "posts"
         url = "/archives/"
-	[[menu.main]]
-        name = "Тэги"
+    [[menu.main]]
         identifier = "tags"
-        url = "/tags/"
+        pageRef = "/tags"
         weight = -20
 	[[menu.main]]
         name = "Поиск"
