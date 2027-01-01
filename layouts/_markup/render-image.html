@@ -1,0 +1,5 @@
+{{- if .IsBlock }}<p>{{ end -}}
+{{- partial "post-image.html" (dict
+    "page" .PageInner "src" .Destination "alt" .PlainText "title" .Title
+    "link" .IsBlock) -}}
+{{- if .IsBlock }}</p>{{ end -}}

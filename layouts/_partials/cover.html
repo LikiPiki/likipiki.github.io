@@ -1,0 +1,12 @@
+{{- with .cxt.Params.cover }}
+  {{- if and .image (not $.isHidden) }}
+  <figure class="entry-cover">
+    {{- partial "post-image.html" (dict
+        "page" $.cxt "src" .image "alt" (.alt | default .caption | plainify)
+        "cover" true "link" $.IsSingle "eager" (or $.IsSingle $.isFirst)) }}
+    {{- if and $.IsSingle .caption }}
+      <figcaption>{{ .caption | markdownify }}</figcaption>
+    {{- end }}
+  </figure>
+  {{- end }}
+{{- end }}

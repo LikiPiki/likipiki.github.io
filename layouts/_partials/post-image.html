@@ -1,0 +1,53 @@
+{{- $src := .src -}}
+{{- $url := urls.Parse $src -}}
+{{- $image := false -}}
+{{- if not (or $url.IsAbs $url.Host) -}}
+  {{- if and .page.File (eq (path.Dir $url.Path) (path.Clean .page.RelPermalink)) -}}
+    {{- /* Hugo lowercases post URLs, but source directories such as nrfBuild keep their case. */ -}}
+    {{- $image = or (resources.Get (path.Join "photos" .page.File.ContentBaseName (path.Base $url.Path)))
+                    (resources.Get (path.Join "covers" (strings.TrimPrefix "/posts/" $url.Path))) -}}
+  {{- else -}}
+    {{- $path := strings.TrimPrefix "./" $url.Path -}}
+    {{- with or (.page.Resources.Get $path) (resources.Get $path) -}}
+      {{- $image = . -}}
+      {{- $src = .RelPermalink -}}
+      {{- with $url.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+      {{- with $url.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if .cover }}{{ $src = $src | absURL }}{{ end -}}
+
+{{- $sources := slice -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- with $image -}}
+  {{- if in (slice "jpeg" "jpg" "png" "webp" "gif") .MediaType.SubType -}}
+    {{- $width = .Width -}}
+    {{- $height = .Height -}}
+  {{- end -}}
+  {{- if in (slice "jpeg" "jpg") .MediaType.SubType -}}
+    {{- with .Meta -}}
+      {{- if ge .Orientation 5 }}{{ $width = $image.Height }}{{ $height = $image.Width }}{{ end -}}
+    {{- end -}}
+    {{- range slice 480 720 1080 1440 -}}
+      {{- $resize := printf "resize %dx webp q80" (math.Min . $width | int) -}}
+      {{- $preview := $image.Filter images.AutoOrient (images.Process $resize) -}}
+      {{- $sources = $sources | append (printf "%s %dw" $preview.RelPermalink $preview.Width) -}}
+      {{- if ge . $width }}{{ break }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $link := and .link $image -}}
+{{- if $link }}<a href="{{ $src }}">{{ end -}}
+{{- with $sources -}}
+<picture>
+  <source type="image/webp" srcset="{{ delimit . ", " }}" sizes="(min-width: 748px) 720px, calc(100vw - 28px)">
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .alt }}" decoding="async"
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}
+  {{- if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+{{- if $sources }}</picture>{{ end -}}
+{{- if $link }}</a>{{ end -}}

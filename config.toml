@@ -48,6 +48,22 @@ buildExpired = false
 [markup.highlight]
     noClasses = false
 
+[markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+
+# Give Hugo's image processor access to originals without changing their public URLs.
+[[module.mounts]]
+    source = "assets"
+    target = "assets"
+[[module.mounts]]
+    source = "content/posts"
+    target = "assets/photos"
+    files = ["**/*.{jpeg,jpg,JPG,JPEG,png}"]
+[[module.mounts]]
+    source = "static/posts"
+    target = "assets/covers"
+    files = ["**/*.png"]
+
 [outputs]
     home = [
       "HTML",

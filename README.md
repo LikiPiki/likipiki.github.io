@@ -36,6 +36,12 @@ The default archetype is [`archetypes/default.md`](archetypes/default.md).
 hugo new content posts/my-post.md
 ```
 
+For `content/posts/my-post.md`, put photos in `content/posts/my-post/` and use
+`![Description](/posts/my-post/photo.jpg)`. Match the filename's case exactly.
+Hugo generates WebP previews up to 1440 px wide for JPEGs. Standalone photos
+and post covers link to the original files. Keep those originals in Git;
+generated previews are build output.
+
 ## Production build and deployment
 
 ```bash
