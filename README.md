@@ -45,16 +45,31 @@ generated previews are build output.
 ## Production build and deployment
 
 ```bash
-hugo --minify --panicOnWarning
+python3 scripts/test_check_site.py
+hugo --minify --panicOnWarning --printPathWarnings
 python3 scripts/check-site.py public
+diff -qr content/posts/files public/posts/files
 ```
 
 The generated site is written to `public/`. Generated files are ignored by Git.
-The asset check validates exact URL casing, including on case-insensitive macOS.
-Pushes to `main` trigger the GitHub Actions workflow, which builds the site and
-deploys it to GitHub Pages. The workflow can also be started manually.
+The offline checker validates internal links, anchors, assets (including `srcset`)
+and web manifest URLs. Paths are case-sensitive even on macOS. The last command
+checks the published firmware downloads byte for byte against the originals.
+
+Pull requests to `main` run the same build and checks as production. Only pushes
+to `main` and manual runs on `main` upload the checked site and deploy to GitHub
+Pages. Only the deployment job has permission to publish.
 
 ## Updating Hugo and the theme
+
+[Dependabot](.github/dependabot.yml) checks monthly for GitHub Actions updates
+(one grouped pull request) and PaperMod submodule updates (a separate pull
+request). Review the build and theme changes before merging.
+
+[Check Hugo releases](.github/workflows/hugo-updates.yml) compares the pinned
+version with the latest stable release on the first of each month at 07:17 UTC.
+It maintains one `Update Hugo` issue and closes it when the site catches up.
+Run it manually from Actions on `main` to check sooner.
 
 Update `HUGO_VERSION` and `HUGO_SHA256` in the workflow together. Use the checksum
 for `hugo_<version>_linux-amd64.deb` from the Hugo release checksums file and
