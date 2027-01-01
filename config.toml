@@ -37,6 +37,8 @@ buildExpired = false
 
 [params.label]
     text = "Likipiki"
+    icon = "favicon.svg"
+    iconHeight = 32
 
 [params.search]
     fields = ["title", "tags", "description", "content"]
