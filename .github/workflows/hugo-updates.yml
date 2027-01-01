@@ -1,0 +1,56 @@
+name: Check Hugo releases
+
+on:
+  schedule:
+    - cron: "17 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: hugo-releases
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Track the latest stable Hugo release in one issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          current=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+            "$repo/contents/.github/workflows/hugo.yml" | yq -er '.jobs.build.env.HUGO_VERSION')
+          latest=$(gh api repos/gohugoio/hugo/releases/latest --jq '.tag_name | ltrimstr("v")')
+          for version in "$current" "$latest"; do
+            if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::Missing or unexpected Hugo version"
+              exit 1
+            fi
+          done
+          echo "Hugo: pinned $current, latest stable $latest" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          issue=$(gh api --paginate "$repo/issues?state=open&per_page=100" --jq '
+            .[] | select(.user.login == "github-actions[bot]" and .title == "Update Hugo" and .pull_request == null)
+            | {number, body}')
+          number=$(jq -r '.number' <<< "$issue")
+          if [[ $(printf '%s\n' "$current" "$latest" | sort -V | tail -1) == "$current" ]]; then
+            if [[ -n "$number" ]]; then
+              gh api --silent -X PATCH "$repo/issues/$number" -f state=closed
+            fi
+            exit 0
+          fi
+
+          releases=https://github.com/gohugoio/hugo/releases
+          body="Hugo $current → [v$latest]($releases/tag/v$latest).
+
+          Update \`HUGO_VERSION\` and \`HUGO_SHA256\` in \`.github/workflows/hugo.yml\` and the version in the README.
+          Use the [official checksum]($releases/download/v$latest/hugo_${latest}_checksums.txt) for \`hugo_${latest}_linux-amd64.deb\`."
+          if [[ -z "$number" ]]; then
+            gh api --silent -X POST "$repo/issues" -f title="Update Hugo" -f body="$body"
+          elif [[ $(jq -r '.body' <<< "$issue") != "$body" ]]; then
+            gh api --silent -X PATCH "$repo/issues/$number" -f body="$body"
+          fi

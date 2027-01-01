@@ -62,6 +62,15 @@ Pages. Only the deployment job has permission to publish.
 
 ## Updating Hugo and the theme
 
+[Dependabot](.github/dependabot.yml) checks monthly for GitHub Actions updates
+(one grouped pull request) and PaperMod submodule updates (a separate pull
+request). Review the build and theme changes before merging.
+
+[Check Hugo releases](.github/workflows/hugo-updates.yml) compares the pinned
+version with the latest stable release on the first of each month at 07:17 UTC.
+It maintains one `Update Hugo` issue and closes it when the site catches up.
+Run it manually from Actions on `main` to check sooner.
+
 Update `HUGO_VERSION` and `HUGO_SHA256` in the workflow together. Use the checksum
 for `hugo_<version>_linux-amd64.deb` from the Hugo release checksums file and
 the same Hugo version locally. PaperMod is pinned to a specific commit; to fetch
