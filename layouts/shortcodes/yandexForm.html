@@ -1,2 +1,6 @@
-<script src="https://yastatic.net/s3/frontend/forms/_/embed.js"></script>
-<iframe src="https://forms.yandex.ru/u/{{- .Get "id"}}/?iframe=1" frameborder="0" name="ya-form-{{- .Get "id"}}" width="650"></iframe>
+{{- $id := .Get "id" -}}
+{{- $url := printf "https://forms.yandex.ru/u/%s/" $id -}}
+<script src="https://yastatic.net/s3/cloud/forms/_/embed.js" defer></script>
+<iframe src="{{ $url }}?iframe=1" name="ya-form-{{ $id }}" width="650" loading="lazy"
+    title="{{ .Get "title" | default "Яндекс Форма" }}" style="border: 0"></iframe>
+<p><a href="{{ $url }}">Открыть форму отдельно</a></p>

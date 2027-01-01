@@ -1,0 +1,16 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+</header>
+
+{{- $archive := site.GetPage "/archives" }}
+<div id="searchbox" class="searchbox" role="search">
+    <input id="searchInput" type="search" disabled autocomplete="off" maxlength="64"
+        aria-label="Поиск по статьям и тегам" placeholder="Например, Xteink или Jorne">
+    <ul id="searchResults" class="searchResults" aria-label="Результаты поиска" aria-live="polite"></ul>
+    <p class="search-empty" role="status">
+        Нет результатов? Попробуйте другое слово или откройте <a href="{{ $archive.RelPermalink }}">архив</a>.
+    </p>
+    <noscript>Для поиска нужен JavaScript. Все статьи есть в <a href="{{ $archive.RelPermalink }}">архиве</a>.</noscript>
+</div>
+{{- end }}

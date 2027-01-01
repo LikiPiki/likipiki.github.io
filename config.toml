@@ -16,7 +16,6 @@ buildExpired = false
 
 [params]
     mainSections = ["posts"]
-    env = "production"
     description = "Личный блог Likipiki. Заметки о том, что интересно, личный опыт, эксперименты и находки."
     keywords = [
         "Blog",

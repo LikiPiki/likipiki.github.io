@@ -1,0 +1,14 @@
+.searchbox input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.searchbox input:placeholder-shown ~ .search-empty,
+.searchResults:not(:empty) + .search-empty {
+    display: none;
+}
+
+.searchbox p a,
+.searchbox noscript a {
+    text-decoration: underline;
+}
