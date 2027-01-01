@@ -30,12 +30,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.169.0
+      HUGO_VERSION: 0.174.0
+      HUGO_SHA256: bb2f84d39e80e8590c23d1fa3c2c1166da0d5a4a78248d2a9f81a953fee6eb2c
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          wget -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+          echo "$HUGO_SHA256  $RUNNER_TEMP/hugo.deb" | sha256sum --check
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
@@ -51,11 +53,12 @@ jobs:
         run: |
           hugo \
             --minify \
+            --panicOnWarning \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Check generated asset paths
         run: python3 scripts/check-site.py public --base-url "${{ steps.pages.outputs.base_url }}/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: ./public
 

@@ -5,9 +5,10 @@ My [Hugo](https://gohugo.io/) blog using the
 
 ## Requirements
 
-- [Hugo Extended 0.169.0](https://github.com/gohugoio/hugo/releases/tag/v0.169.0),
+- [Hugo 0.174.0](https://github.com/gohugoio/hugo/releases/tag/v0.174.0),
   matching `HUGO_VERSION` in [the deployment workflow](.github/workflows/hugo.yml).
 - Git, including the PaperMod submodule pinned by this repository.
+- Python 3 for the generated site check (standard library only).
 
 ## Local development
 
@@ -49,8 +50,10 @@ deploys it to GitHub Pages. The workflow can also be started manually.
 
 ## Updating Hugo and the theme
 
-Update `HUGO_VERSION` in the workflow and use the same release locally. PaperMod
-is pinned to a specific commit; to fetch its latest `master` revision:
+Update `HUGO_VERSION` and `HUGO_SHA256` in the workflow together. Use the checksum
+for `hugo_<version>_linux-amd64.deb` from the Hugo release checksums file and
+the same Hugo version locally. PaperMod is pinned to a specific commit; to fetch
+its latest `master` revision:
 
 ```bash
 git submodule update --remote --checkout themes/PaperMod
@@ -61,16 +64,9 @@ Review the theme changes and check the home page, posts, archive, search, code
 highlighting, and light/dark themes before committing the new submodule revision.
 The current theme requires Hugo 0.158.0 or newer.
 
-Поиск использует локальную копию Fuse.js 7.5.0 в `assets/js/fuse.basic.min.js`,
-которая переопределяет библиотеку темы. Для повторного получения этого файла:
-
-```bash
-python3 scripts/vendor-fuse.py
-```
-
-Скрипт проверяет SHA-512 npm-архива и оборачивает CommonJS-сборку для использования
-в браузере. При обновлении версии измените `VERSION` и `INTEGRITY` в скрипте,
-пересоздайте файл и проверьте поиск.
+PaperMod builds the search index at `/index.json` and searches it in the browser.
+`[params.search]` in `config.toml` selects the indexed fields. Check a title
+(`Jorne`), a tag (`keyboard`) and a query typed while the index is still loading.
 
 Local template overrides live in `layouts/archives.html` and `layouts/_partials/`.
 They preserve Russian dates and month names and load Yandex Metrika using the
