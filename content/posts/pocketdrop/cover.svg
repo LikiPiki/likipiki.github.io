@@ -16,17 +16,14 @@
       <rect x="4" y="10" width="283" height="372" rx="23" fill="#b9c9bf"/>
       <rect width="284" height="372" rx="23" fill="#273631"/>
       <rect x="16" y="16" width="224" height="340" rx="6" fill="#fcfbf6"/>
-      <path d="M64 16h26v48l-13-9-13 9z" fill="#e67648"/>
       <g fill="none" stroke="#66786e" stroke-linecap="round" stroke-width="5">
         <path d="M261 118v42m0 22v42"/>
       </g>
-      <g fill="#1b5446">
-        <path d="M128 123c-19-14-42-21-76-18v105q46-3 76 17z"/>
-        <path d="M136 123c19-14 42-21 76-18v105q-46-3-76 17z"/>
-      </g>
-      <g fill="none" stroke="#bedbcc" stroke-width="4" stroke-linecap="round">
-        <path d="M71 133q20 0 39 10m-39 9q20 0 39 10m-39 9q12 0 25 6"/>
-        <path d="M154 143q19-10 39-10m-39 29q19-10 39-10m-39 29q12-7 25-8"/>
+      <g transform="translate(38 64) scale(1.8)" fill="#125648">
+        <path fill="#f5895e" d="M33 8H41V16H33ZM48 5H56V13H48ZM62 16H70V24H62Z"/>
+        <path fill="#d96540" d="M44 20H56V37H70V43H64V49H58V55H52V60H48V55H42V49H36V43H30V37H44Z"/>
+        <path d="M8 49H19V55H26V61H33V67H44V89H37V85H27V81H17V79H8ZM92 49H81V55H74V61H67V67H56V89H63V85H73V81H83V79H92Z"/>
+        <path fill-rule="evenodd" d="M41 67H59V92H41ZM48 69H52V87H48Z"/>
       </g>
       <circle cx="132" cy="282" r="27" fill="#dbeade"/>
       <path d="m120 282 8 8 16-18" fill="none" stroke="#0f6855" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
