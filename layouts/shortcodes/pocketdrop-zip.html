@@ -1,0 +1,5 @@
+{{- $armhf := eq (.Get 0) "armhf" -}}
+<a href="https://github.com/LikiPiki/PocketDrop/releases/latest" data-pocketdrop="{{ if $armhf }}armhf{{ else }}standard{{ end }}"
+    aria-label="Скачать PocketDrop: {{ if $armhf }}экспериментальная сборка armhf{{ else }}основная сборка{{ end }} (ZIP)">
+    {{- if $armhf }}armhf{{ else }}Основная{{ end -}}
+</a>

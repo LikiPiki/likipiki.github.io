@@ -5,3 +5,13 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="{{ "favicon.svg" | absURL }}">
 <link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | absURL }}" color="#a13684">
 <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
+{{- if .HasShortcode "pocketdrop-zip" }}
+    {{- $downloads := resources.Get "js/pocketdrop.js" | minify | fingerprint }}
+    <script defer src="{{ $downloads.RelPermalink }}" integrity="{{ $downloads.Data.Integrity }}"></script>
+    <style>
+        .md-content table:has([data-pocketdrop]) { font-size: 1rem; }
+        .md-content table:has([data-pocketdrop]) tr > :is(th, td) { padding-inline: 8px; }
+        .md-content table:has([data-pocketdrop]) tr > :last-child { text-align: center; }
+        a[data-pocketdrop] { display: block; padding-block: 8px; }
+    </style>
+{{- end -}}

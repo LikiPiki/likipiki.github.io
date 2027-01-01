@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">PocketDrop</title>
+  <desc id="description">Телефон отправляет книгу по домашней сети Wi-Fi на PocketBook.</desc>
+  <rect width="1200" height="630" rx="24" fill="#f1efe8"/>
+  <g font-family="system-ui, sans-serif">
+    <path d="M66 63h22v32l-11-7-11 7z" fill="#e67648"/>
+    <text x="106" y="85" fill="#31584e" font-size="18" font-weight="600" letter-spacing="3.5">ДЛЯ POCKETBOOK</text>
+    <text x="60" y="291" fill="#212d29" font-size="86" font-weight="750" letter-spacing="-4">Pocket<tspan fill="#0f6855">Drop</tspan></text>
+    <g fill="#455b54" font-size="35" letter-spacing="-.6">
+      <text x="65" y="360">С телефона на читалку</text>
+      <text x="65" y="405">по домашнему Wi-Fi</text>
+    </g>
+    <text x="66" y="569" font-size="20" font-weight="500" fill="#576c63">likipiki.ru</text>
+    <circle cx="866" cy="320" r="248" fill="#dde8df"/>
+    <g transform="translate(856 133) rotate(5 143 185)">
+      <rect x="4" y="10" width="283" height="372" rx="23" fill="#b9c9bf"/>
+      <rect width="284" height="372" rx="23" fill="#273631"/>
+      <rect x="16" y="16" width="224" height="340" rx="6" fill="#fcfbf6"/>
+      <path d="M64 16h26v48l-13-9-13 9z" fill="#e67648"/>
+      <g fill="none" stroke="#66786e" stroke-linecap="round" stroke-width="5">
+        <path d="M261 118v42m0 22v42"/>
+      </g>
+      <g fill="#1b5446">
+        <path d="M128 123c-19-14-42-21-76-18v105q46-3 76 17z"/>
+        <path d="M136 123c19-14 42-21 76-18v105q-46-3-76 17z"/>
+      </g>
+      <g fill="none" stroke="#bedbcc" stroke-width="4" stroke-linecap="round">
+        <path d="M71 133q20 0 39 10m-39 9q20 0 39 10m-39 9q12 0 25 6"/>
+        <path d="M154 143q19-10 39-10m-39 29q19-10 39-10m-39 29q12-7 25-8"/>
+      </g>
+      <circle cx="132" cy="282" r="27" fill="#dbeade"/>
+      <path d="m120 282 8 8 16-18" fill="none" stroke="#0f6855" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(557 210) rotate(-7 81 147)">
+      <rect x="3" y="9" width="165" height="294" rx="30" fill="#bdcfc3"/>
+      <rect width="165" height="294" rx="30" fill="#233630"/>
+      <rect x="9" y="9" width="147" height="276" rx="22" fill="#fbfaf4"/>
+      <rect x="56" y="18" width="53" height="10" rx="5" fill="#233630"/>
+      <g transform="translate(25 80)" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M93 51H25a8 8 0 0 0 0 16h68" fill="white" stroke="#1b6654" stroke-width="5"/>
+        <path d="M92 59H30" fill="none" stroke="#a8b5a2" stroke-width="2"/>
+        <path d="M30 50H93a8 8 0 0 0 0-16H30" fill="white" stroke="#d96540" stroke-width="5"/>
+        <path d="M31 42H85" stroke="#a8b5a2" stroke-width="2"/>
+        <path d="M50 35V54l6-4 6 4V35" fill="#f2bc63"/>
+        <path d="M58 25V5M50 13l8-8 8 8" fill="none" stroke="#408471" stroke-width="4"/>
+      </g>
+      <rect x="31" y="183" width="103" height="33" rx="10" fill="#0f6855"/>
+      <text x="82" y="205" font-size="16" font-weight="600" text-anchor="middle" fill="white">EPUB</text>
+      <path d="M58 272h49" fill="none" stroke="#233630" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#1b6554" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M749 344h81m-17-17 17 17"/>
+      <path d="M759 271q30-26 60 0m-48 12q18-15 36 0"/>
+    </g>
+    <circle cx="789" cy="297" r="5" fill="#1b6554"/>
+  </g>
+</svg>
