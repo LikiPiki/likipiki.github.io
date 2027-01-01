@@ -1,2 +1,7 @@
-<link rel="icon" type="image/png" sizes="192x192" href="{{ "android-chrome-192x192.png" | absURL }}">
+{{- /* PaperMod already declares favicon.ico, 16/32 px PNGs and apple-touch-icon. */}}
+{{- range slice 48 96 120 }}
+<link rel="icon" type="image/png" sizes="{{ . }}x{{ . }}" href="{{ printf "favicon-%dx%d.png" . . | absURL }}">
+{{- end }}
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "favicon.svg" | absURL }}">
+<link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | absURL }}" color="#a13684">
 <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
